@@ -1,112 +1,88 @@
-# Data Science Project Boilerplate
+# Análisis de comentarios de la PlayStore con Naive Bayes
 
 This boilerplate is designed to kickstart data science projects by providing a basic setup for database connections, data processing, and machine learning model development. It includes a structured folder organization for your datasets and a set of pre-defined Python packages necessary for most data science tasks.
 
-## Structure
+## 📘 Descripción
 
-The project is organized as follows:
+Este proyecto consiste en un sistema de análisis de sentimiento aplicado a reseñas de aplicaciones móviles, pensado para simular el trabajo de un revisor de reseñas como los que se utilizan en plataformas tipo Google Play o App Store.
 
-- **`src/app.py`** → Main Python script where your project will run.
-- **`src/explore.ipynb`** → Notebook for exploration and testing. Once exploration is complete, migrate the clean code to `app.py`.
-- **`src/utils.py`** → Auxiliary functions, such as database connection.
-- **`requirements.txt`** → List of required Python packages.
-- **`models/`** → Will contain your SQLAlchemy model classes.
-- **`data/`** → Stores datasets at different stages:
-  - **`data/raw/`** → Raw data.
-  - **`data/interim/`** → Temporarily transformed data.
-  - **`data/processed/`** → Data ready for analysis.
+El sistema recibe únicamente el texto de la reseña, analiza su contenido y determina si el sentimiento expresado es positivo o negativo, omitiendo cualquier información adicional como el nombre de la aplicación a la hora de predecir, pero manteniéndola para mostrar resultados comprensibles al usuario.
 
 
-## ⚡ Initial Setup in Codespaces (Recommended)
+## 🎯 Objetivos
 
-No manual setup is required, as **Codespaces is automatically configured** with the predefined files created by the academy for you. Just follow these steps:
+* Analizar reseñas de aplicaciones escritas en lenguaje natural
 
-1. **Wait for the environment to configure automatically**.
-   - All necessary packages and the database will install themselves.
-   - The automatically created `username` and `db_name` are in the **`.env`** file at the root of the project.
-2. **Once Codespaces is ready, you can start working immediately**.
+* Clasificar el sentimiento como positivo o negativo
+
+* Utilizar modelos adecuados para procesamiento de texto
+
+* Implementar un flujo claro: datos → modelo → predicción → visualización
+
+* Mantener el sistema fácilmente reutilizable (modelo serializado)
 
 
-## 💻 Local Setup (Only if you can't use Codespaces)
+## 🧪 Metodología
 
-**Prerequisites**
+1. Preparación de datos
 
-Make sure you have Python 3.11+ installed on your machine. You will also need pip to install the Python packages.
+    * Uso de un dataset con reseñas de aplicaciones
 
-**Installation**
+        * Columna principal: `review`
 
-Clone the project repository to your local machine.
+        * Variable objetivo: `polarity`
 
-Navigate to the project directory and install the required Python packages:
+2. Separación del dataset
 
-```bash
-pip install -r requirements.txt
-```
+    * 80% entrenamiento
 
-**Create a database (if necessary)**
+    * 20% test
 
-Create a new database within the Postgres engine by customizing and executing the following command:
+3. Vectorización del texto
 
-```bash
-$ psql -U postgres -c "DO \$\$ BEGIN 
-    CREATE USER my_user WITH PASSWORD 'my_password'; 
-    CREATE DATABASE my_database OWNER my_user; 
-END \$\$;"
-```
-Connect to the Postgres engine to use your database, manipulate tables, and data:
+    * Conversión del texto a valores numéricos mediante técnicas de frecuencia
 
-```bash
-$ psql -U my_user -d my_database
-```
+4. Entrenamiento del modelo
 
-Once inside PSQL, you can create tables, run queries, insert, update, or delete data, and much more!
+    * Uso de un clasificador probabilístico adecuado para texto
 
-**Environment Variables**
+5. Evaluación y guardado
 
-Create a .env file in the root directory of the project to store your environment variables, such as your database connection string:
+    * El modelo final se guarda en un archivo `.pkl`
 
-```makefile
-DATABASE_URL="postgresql://<USER>:<PASSWORD>@<HOST>:<PORT>/<DB_NAME>"
+6. Predicción sobre nuevas reseñas
 
-#example
-DATABASE_URL="postgresql://my_user:my_password@localhost:5432/my_database"
-```
+    * El sistema recibe texto nuevo y devuelve el sentimiento
 
-## Running the Application
+## 📚 Explicación teórica
 
-To run the application, execute the app.py script from the root directory of the project:
+### ¿Por qué análisis de sentimiento?
 
-```bash
-python src/app.py
-```
+El lenguaje natural contiene señales claras de emociones como satisfacción, enfado o frustración. Detectarlas automáticamente permite convertir texto subjetivo en información cuantificable.
 
-## Adding Models
+### ¿Por qué Multinomial Naive Bayes?
 
-To add SQLAlchemy model classes, create new Python script files within the models/ directory. These classes should be defined according to your database schema.
+* Funciona especialmente bien con datos de texto
 
-Example model definition (`models/example_model.py`):
+* Está diseñado para trabajar con frecuencias de palabras
 
-```py
-from sqlalchemy.orm import declarative_base
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
+* Es eficiente y rápido incluso con grandes volúmenes de datos
 
-Base = declarative_base()
+* Es un estándar clásico en clasificación de texto
 
-class ExampleModel(Base):
-    __tablename__ = 'example_table'
-    id: Mapped[int] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(unique=True)
-```
+El modelo no entiende palabras como humanos, sino patrones estadísticos en la aparición de términos.
 
-## Working with Data
+## 🧠 Tecnologías Utilizadas
 
-You can place your raw datasets in the data/raw directory, intermediate datasets in data/interim, and processed datasets ready for analysis in data/processed.
+* Python 🐍
 
-To process data, you can modify the app.py script to include your data processing steps, using pandas for data manipulation and analysis.
+* NumPy
 
-## Contributors
+* Scikit-learn
 
-This template was built as part of the [Data Science and Machine Learning Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning) by 4Geeks Academy by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Learn more about [4Geeks Academy BootCamp programs](https://4geeksacademy.com/us/programs) here.
+* Pickle (serialización del modelo)
 
-Other templates and resources like this can be found on the school's GitHub page.
+* Jupyter Notebook (exploración y pruebas)
+
+
+👤 Autor Bryan Jumbo Torres 📍 Mallorca, España 💻 Proyecto académico / profesional de Machine Learning
